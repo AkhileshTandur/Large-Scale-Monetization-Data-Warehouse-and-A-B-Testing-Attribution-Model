@@ -1,0 +1,6 @@
+campaign_id,campaign_name,channel,primary_country,daily_budget_usd,is_active
+cmp_001,US Performance,paid_social,US,90000,True
+cmp_002,Creator Growth,creator_referral,US,65000,True
+cmp_003,Search Capture,search,GB,25000,True
+cmp_004,LATAM Retargeting,retargeting,BR,90000,True
+cmp_005,APAC Android,paid_social,IN,25000,True

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+
+logs/
+target/
+dbt_packages/
+warehouse/*.duckdb
+warehouse/*.wal
+
+.env
+.user.yml

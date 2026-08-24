@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: stg_users
+    data_tests:
+      - at_least_one_row
+    columns:
+      - name: user_id
+        data_tests: [not_null, unique]
+      - name: country
+        data_tests: [not_null]
+      - name: platform
+        data_tests:
+          - accepted_values:
+              values: ["ios", "android", "web"]
+
+  - name: stg_campaigns
+    columns:
+      - name: campaign_id
+        data_tests: [not_null, unique]
+
+  - name: stg_events
+    columns:
+      - name: event_id
+        data_tests: [not_null, unique]
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_users')
+              field: user_id
+      - name: watch_seconds
+        data_tests: [non_negative]
+
+  - name: stg_ad_impressions
+    columns:
+      - name: impression_id
+        data_tests: [not_null, unique]
+      - name: estimated_revenue_usd
+        data_tests: [non_negative]
+
+  - name: stg_revenue_transactions
+    columns:
+      - name: transaction_id
+        data_tests: [not_null, unique]
+      - name: gross_revenue_usd
+        data_tests: [not_null, non_negative]
+      - name: net_revenue_usd
+        data_tests: [not_null, non_negative]
+
+  - name: fact_user_daily_engagement
+    columns:
+      - name: user_date_key
+        data_tests: [not_null, unique]
+      - name: sessions
+        data_tests: [not_null, non_negative]
+      - name: watch_seconds
+        data_tests: [not_null, non_negative]
+
+  - name: fact_ad_monetization_funnel
+    columns:
+      - name: funnel_key
+        data_tests: [not_null, unique]
+      - name: gross_revenue_usd
+        data_tests: [not_null, non_negative]
+      - name: net_revenue_usd
+        data_tests: [not_null, non_negative]
+
+  - name: fact_experiment_attribution
+    columns:
+      - name: experiment_user_date_key
+        data_tests: [not_null, unique]
+      - name: variant
+        data_tests:
+          - accepted_values:
+              values: ["control", "variant_a", "variant_b"]
+
+  - name: rpt_experiment_readout
+    data_tests:
+      - at_least_one_row
+    columns:
+      - name: experiment_id
+        data_tests: [not_null]
+      - name: variant
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["control", "variant_a", "variant_b"]
